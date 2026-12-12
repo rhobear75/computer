@@ -26,11 +26,13 @@ has no chat window and no place to paste an API key.
 [RHOBEAR Computer Pro](https://api.rhobear.ai/buy/computer) is the paid upgrade from [RHOBEAR](https://rhobear.ai).
 What it adds today:
 
-- **A local agent** that looks and clicks for you on your own machine, with a supported computer-use model it
-  downloads for your graphics card: Fara 1.5 4B with 6 GB or more, MAI-UI 2B with 4 GB or more. It is unlimited
-  and sends nothing to RHOBEAR.
+- **A local agent** that looks and clicks for you, running on your own computer. It needs an NVIDIA graphics card
+  and downloads a supported computer-use model to fit it: Fara 1.5 4B with 6 GB of graphics memory or more, MAI-UI
+  2B with 4 GB or more. AMD, Intel and other graphics cards are not supported today. Local use is unlimited, and
+  screenshots and prompts are not sent to RHOBEAR for inference. If a remote agent calls it through the RHOBEAR
+  relay (Door 2), its request and its result pass through the relay.
 - **A chat page** in your browser, on your own computer, where you tell that agent what to do, plus task lists it
-  works through step by step.
+  works through step by step. Both use the local agent, so they need the same graphics card.
 
 Coming, not built yet:
 
