@@ -24,14 +24,23 @@ This program is free and stays free: it gives your agents the `computer` tool ov
 has no chat window and no place to paste an API key.
 
 [RHOBEAR Computer Pro](https://api.rhobear.ai/buy/computer) is the paid upgrade from [RHOBEAR](https://rhobear.ai).
-It adds:
+What it adds today:
 
-- **Rho Use**, our own computer-use model, built in and running on your own machine.
-- **Chat** with the agent using your computer, in the OpenRho app.
-- **A phone remote** (iPhone and Android) to drive your computer from anywhere.
-- **Co-work**: you and the agent on the same computer at the same time.
+- **A local agent** that looks and clicks for you on your own machine, with a supported computer-use model it
+  downloads for your graphics card: Fara 1.5 4B with 6 GB or more, MAI-UI 2B with 4 GB or more. It is unlimited
+  and sends nothing to RHOBEAR.
+- **A chat page** in your browser, on your own computer, where you tell that agent what to do, plus task lists it
+  works through step by step.
 
-$20 a year (70,000 hosted actions), or $5 a month (1,000 actions). Pro is not on sale yet: the
+Coming, not built yet:
+
+- Hosted actions (our computer-use calls, counted against your plan).
+- Rho Use, our own computer-use model.
+- Chat in the OpenRho app.
+- A phone remote (iPhone and Android).
+- Co-work: you and the agent on the same computer at the same time.
+
+$20 a year (70,000 hosted actions) or $5 a month (1,000), for when hosted actions open. Pro is not on sale yet: the
 [Pro page](https://api.rhobear.ai/buy/computer) sells it once it opens.
 
 ## Install
