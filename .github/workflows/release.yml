@@ -1,0 +1,101 @@
+name: release
+# Builds the Windows release, signs it when a signing profile is configured, tests the built program, and attaches it
+# to a DRAFT GitHub release. Nothing is published here: a person publishes the draft.
+#
+# Runs for a version tag (pushed, or picked by hand), never for a pull request: the `release` environment accepts
+# only tags named v*, so code nobody tagged is never signed.
+# Signing is Azure Trusted Signing (Artifact Signing) through GitHub's OpenID Connect: no signing secret is stored in
+# this repository. See docs/RELEASING.md for the repository variables and the one-time Azure setup.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    # Only ever for a v* tag, stated here as well as in the `release` environment's own rule: started by hand on a
+    # branch, this job does not run at all, so the signing identity is never reachable from untagged code.
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-2022
+    environment: release
+    permissions:
+      contents: write   # the draft release
+      id-token: write   # OpenID Connect to Azure, for signing
+    env:
+      SIGNING_PROFILE: ${{ vars.SIGNING_PROFILE }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev,build]"
+      - name: The tag is the version in the code
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          # vX.Y.Z, or a release candidate vX.Y.Z-rc.N, of exactly the version in the code.
+          version="v$(python -c 'import rhobear_computer; print(rhobear_computer.__version__)')"
+          case "$GITHUB_REF_NAME" in "$version"|"$version"-rc.[0-9]*) echo "tag $GITHUB_REF_NAME is $version";; *) echo "tag $GITHUB_REF_NAME is not $version"; exit 1;; esac
+      - run: python -m pytest -q -rs
+      - run: python packaging/build_windows.py build
+
+      # ---- signing: skipped, and said so, while no certificate profile is configured ----
+      - name: Sign in to Azure (OpenID Connect)
+        if: env.SIGNING_PROFILE != '' && startsWith(github.ref, 'refs/tags/v')
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true   # the identity can sign with one certificate profile and nothing else
+      - name: Sign rhobear-computer.exe
+        if: env.SIGNING_PROFILE != '' && startsWith(github.ref, 'refs/tags/v')
+        uses: azure/trusted-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          endpoint: ${{ vars.SIGNING_ENDPOINT }}
+          trusted-signing-account-name: ${{ vars.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGNING_PROFILE }}
+          files-folder: dist/rhobear-computer
+          files-folder-filter: exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: RHOBEAR Computer
+          description-url: https://github.com/rhobear75/computer
+          # Only the Azure CLI sign-in from the step above may be used.
+          exclude-environment-credential: true
+          exclude-workload-identity-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+      - name: A configured profile must have produced a valid signature
+        if: env.SIGNING_PROFILE != ''
+        shell: pwsh
+        run: |
+          $s = Get-AuthenticodeSignature -LiteralPath dist/rhobear-computer/rhobear-computer.exe
+          "signature: $($s.Status), signer: $($s.SignerCertificate.Subject), timestamped: $($null -ne $s.TimeStamperCertificate)"
+          if ($s.Status -ne 'Valid' -or $null -eq $s.TimeStamperCertificate) { throw "rhobear-computer.exe is not validly signed and timestamped" }
+      - name: Say plainly when the build is unsigned
+        if: env.SIGNING_PROFILE == ''
+        shell: bash
+        run: |
+          echo "### UNSIGNED build. No SIGNING_PROFILE variable is set (docs/RELEASING.md). The zip is named -unsigned." >> "$GITHUB_STEP_SUMMARY"
+
+      - run: python packaging/build_windows.py package
+      - run: python packaging/build_msix.py   # the Microsoft Store package; the Store signs it
+      - run: python -m pytest -q -rs -s packaging/test_built.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rhobear-computer-windows
+          path: dist/release/*
+          if-no-files-found: error
+      - name: Attach to a draft release (a person publishes it)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/release/* --draft --verify-tag ${{ contains(github.ref_name, '-rc.') && '--prerelease' || '' }} --title "RHOBEAR Computer $GITHUB_REF_NAME" --notes "Windows x64. Check the zip against the .sha256 file next to it."

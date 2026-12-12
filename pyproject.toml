@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rhobear-computer"
+dynamic = ["version"]
+description = "Let any AI agent use your computer, with you in charge: a free, open-source computer-use MCP server."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "RHOBEAR"}]
+dependencies = [
+  "mcp==1.30.0",
+  "uvicorn==0.54.0",
+  "websocket-client==1.9.2",
+  "mss==10.2.0; sys_platform == 'win32'",
+  "pillow==13.0.0; sys_platform == 'win32'",
+  "PyAutoGUI==0.9.54; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "websockets==17.4"]
+build = ["pyinstaller==6.22.3"]
+
+[project.scripts]
+rhobear-computer = "rhobear_computer.__main__:main"
+
+[tool.setuptools]
+packages = ["rhobear_computer"]
+
+[tool.setuptools.dynamic]
+version = {attr = "rhobear_computer.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
