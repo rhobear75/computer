@@ -18,6 +18,22 @@ What it keeps and where it goes: [PRIVACY.md](PRIVACY.md). Screenshots are never
 
 Windows 10 and 11 today. macOS and Linux: see [docs/PLATFORMS.md](docs/PLATFORMS.md).
 
+## RHOBEAR Computer Pro
+
+This program is free and stays free: it gives your agents the `computer` tool over MCP, and that is all it does. It
+has no chat window and no place to paste an API key.
+
+[RHOBEAR Computer Pro](https://api.rhobear.ai/buy/computer) is the paid upgrade from [RHOBEAR](https://rhobear.ai).
+It adds:
+
+- **Rho Use**, our own computer-use model, built in and running on your own machine.
+- **Chat** with the agent using your computer, in the OpenRho app.
+- **A phone remote** (iPhone and Android) to drive your computer from anywhere.
+- **Co-work**: you and the agent on the same computer at the same time.
+
+$20 a year (70,000 hosted actions), or $5 a month (1,000 actions). Pro is not on sale yet: the
+[Pro page](https://api.rhobear.ai/buy/computer) sells it once it opens.
+
 ## Install
 
 1. Download `rhobear-computer-<version>-windows-x64.zip` from
@@ -209,7 +225,7 @@ rhobear-computer token      the bearer token for http://127.0.0.1:47365/mcp
 | `consent_timeout_seconds` | `60` | how long the question waits before it counts as No |
 | `log_typed_text` | `false` | write typed text into the action log |
 | `local_port` | `47365` | the 127.0.0.1 port |
-| `relay_url` | `https://computer.rhobear.ai` | the relay to pair with (it is open source too; you can run your own) |
+| `relay_url` | `https://computer.rhobear.ai` | the relay to pair with |
 | `start_with_system` | `false` | start at sign-in |
 
 ## Build and test
