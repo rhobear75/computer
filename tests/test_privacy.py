@@ -15,7 +15,8 @@ def read(name):
 
 def test_the_policy_exists_and_names_who_we_are():
     text = read("PRIVACY.md")
-    assert "Sun Sponge, LLC, doing business as RHOBEAR" in text
+    assert "RHOBEAR is a brand of Sun Sponge, LLC" in text
+    assert not re.search(r"doing\s+business|\bd[/.]b[/.]a\b", text, re.I)
     assert "support@rhobear.ai" in text
     assert "Last updated" in text
 

@@ -2,8 +2,8 @@
 
 Last updated December 11, 2026.
 
-RHOBEAR Computer is made by Sun Sponge, LLC, doing business as RHOBEAR ("RHOBEAR", "we"), an Arizona limited
-liability company. This notice covers the RHOBEAR Computer program you install on your computer and the relay at
+RHOBEAR Computer is made by Sun Sponge, LLC ("RHOBEAR", "we"), an Arizona limited
+liability company. RHOBEAR is a brand of Sun Sponge, LLC. This notice covers the RHOBEAR Computer program you install on your computer and the relay at
 computer.rhobear.ai that lets agents reach it from elsewhere. Questions and requests: support@rhobear.ai.
 
 ## In short
