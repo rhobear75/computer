@@ -148,7 +148,7 @@ class Computer:
             raise Refused("password_check_failed",
                           "Could not confirm the focused field is not a password field, and the owner's setting "
                           "'Sign in for me' is off, so nothing was typed. Click the field first; or ask the owner to "
-                          "turn 'Sign in for me' on in RHOBEAR Computer's settings.")
+                          "turn 'Sign in for me' on in DriveRho's settings.")
 
     def _points(self, params: dict):
         """Screen points this pointer action will press or release on."""
@@ -165,7 +165,7 @@ class Computer:
         return pts
 
     def _blocked_by_setting(self, what: str) -> None:
-        """RHOBEAR Computer's own controls are the owner's to open to agents (owner decision 2026-12-11): a consent question on screen
+        """DriveRho's own controls are the owner's to open to agents (owner decision 2026-12-11): a consent question on screen
         is "Accept prompts and consent boxes as me", everything else of ours (tray icon, menu, pairing boxes) is
         "Pair and connect for me". Off: stop here and say which setting decides."""
         if self.gate.asking():
@@ -175,8 +175,8 @@ class Computer:
         else:
             setting = "Pair and connect for me"
         raise Refused("own_controls",
-                      "%s is RHOBEAR Computer's own, and the owner's setting '%s' is off, so agents do not use it. "
-                      "Ask the owner to do this step, or to turn '%s' on in RHOBEAR Computer's settings (its tray "
+                      "%s is DriveRho's own, and the owner's setting '%s' is off, so agents do not use it. "
+                      "Ask the owner to do this step, or to turn '%s' on in DriveRho's settings (its tray "
                       "icon, on that computer)." % (what, setting, setting))
 
     def _check_spot(self, x: int, y: int) -> None:

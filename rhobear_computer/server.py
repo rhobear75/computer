@@ -22,7 +22,7 @@ from pydantic import Field
 from . import __version__, config
 
 INSTRUCTIONS = (
-    "RHOBEAR Computer lets you use the owner's computer through one tool, `computer`. The owner approves you once "
+    "DriveRho lets you use the owner's computer through one tool, `computer`. The owner approves you once "
     "on the computer, sees a teal frame and cursor while you work, and can stop you with Esc at any time. "
     "If a call is refused (consent_denied, stopped, password_field, own_controls), do not retry or work around it: "
     "tell the owner what you need."
@@ -48,7 +48,7 @@ x/y are pixels in your latest screenshot, so take one first and click what you s
 while exploring; once you know the clicks, run them as one batch that ends with a screenshot.
 While a password field has the keyboard, your typing and any key that could make a character are refused (unless
 the owner allows it from the tray); this governs what you send, it is not a promise about every way text can arrive.
-You cannot click, focus or capture RHOBEAR Computer's own windows. Ask the owner instead.
+You cannot click, focus or capture DriveRho's own windows. Ask the owner instead.
 A refusal (consent_denied, stopped, ...) means the owner said no or pressed Stop: do not retry, tell the owner."""
 
 
@@ -202,7 +202,7 @@ def bridge_request(port: int, token: str, path: str, body: dict | None = None, t
         with opener.open(request, timeout=timeout) as response:
             return json.loads(response.read().decode())
     except urllib.error.HTTPError as error:
-        raise RuntimeError("RHOBEAR Computer refused the local call (%s)" % error.code) from None
+        raise RuntimeError("DriveRho refused the local call (%s)" % error.code) from None
     except (urllib.error.URLError, OSError) as error:
         raise AppNotRunning(str(error)) from None
 
@@ -220,7 +220,7 @@ def stdio_server(port: int, token: str, ensure_running) -> FastMCP:
             try:
                 r = bridge_request(port, token, "/v1/call", body)
             except AppNotRunning:
-                return ("not_running: RHOBEAR Computer is not running on this computer. Ask the owner to start it.",
+                return ("not_running: DriveRho is not running on this computer. Ask the owner to start it.",
                         False, None, None)
         image = base64.b64decode(r["image"]) if r.get("image") else None
         return r["text"], bool(r["ok"]), image, r.get("mime")

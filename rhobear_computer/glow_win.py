@@ -190,7 +190,7 @@ class Layer:
     def __init__(self, class_name: str, hinst):
         self.hwnd = self.mdc = self.dib = self.old = None
         self.size, self.pos = (0, 0), (0, 0)
-        self.hwnd = user32.CreateWindowExW(WS_EX, class_name, "RHOBEAR Computer glow", WS_POPUP, 0, 0, 0, 0, None,
+        self.hwnd = user32.CreateWindowExW(WS_EX, class_name, "DriveRho glow", WS_POPUP, 0, 0, 0, 0, None,
                                            None, hinst, None)
         if not self.hwnd:
             raise OSError("the glow window could not be created")

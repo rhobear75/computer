@@ -1,6 +1,6 @@
 # Third-party notices
 
-RHOBEAR Computer is MIT licensed (see `LICENSE`). It includes or builds on the work below.
+DriveRho is MIT licensed (see `LICENSE`). It includes or builds on the work below.
 
 ## Code ported into this repository
 

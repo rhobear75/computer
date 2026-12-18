@@ -45,7 +45,7 @@ def alias_problem() -> str | None:
         return None
     alias = store_alias()
     if alias is None:
-        return ("Windows did not give RHOBEAR Computer a LOCALAPPDATA folder, so it cannot find its "
+        return ("Windows did not give DriveRho a LOCALAPPDATA folder, so it cannot find its "
                 "rhobear-computer.exe alias.")
     if os.path.exists(alias):
         return None
@@ -87,7 +87,7 @@ def tell_autostart_notice(ui, settings: dict) -> bool:
     notice = autostart_notice(settings)
     if not notice or not ui.wait_ready():
         return False
-    ui.notify(config.APP_NAME, notice)
+    ui.notify(config.DISPLAY_NAME, notice)
     return True
 
 
@@ -214,7 +214,7 @@ class App:
         busy = bool(self.gate.active_sessions()) or self.gate.unattended() or self.gate.asking()
         self.gate.stop("owner", pause=True)
         if busy:
-            self.ui.notify(config.APP_NAME, "Stopped. Agents are paused until you choose Resume agents in this menu.")
+            self.ui.notify(config.DISPLAY_NAME, "Stopped. Agents are paused until you choose Resume agents in this menu.")
 
     def let_go(self) -> None:
         """Runs on every Stop, whoever pressed it (the owner, Esc seen mid-action, an unpairing, Quit): no button
@@ -237,10 +237,10 @@ class App:
     def forget(self, key) -> None:
         if not self.gate.forget(key):
             self.ui_win.message_box(
-                "RHOBEAR Computer could not remove this from its list of allowed agents on disk (%s).\n\n"
-                "It is refused until RHOBEAR Computer quits. Delete that file by hand before you restart it, or the "
+                "DriveRho could not remove this from its list of allowed agents on disk (%s).\n\n"
+                "It is refused until DriveRho quits. Delete that file by hand before you restart it, or the "
                 "agent may be let in again without asking." % config.path("agents.json"),
-                config.APP_NAME + ": could not forget", self.ui_win.MB_OK | self.ui_win.MB_ICONWARNING)
+                config.DISPLAY_NAME + ": could not forget", self.ui_win.MB_OK | self.ui_win.MB_ICONWARNING)
 
     def changed(self) -> None:
         sessions = self.gate.active_sessions()
@@ -248,7 +248,7 @@ class App:
         if not sessions:
             self.backend.release()   # sessions also end by going idle: nothing they held stays held
         who = ", ".join(agent_label(a) for a in sessions[:3])
-        self.ui.set_tip("%s: %s" % (config.APP_NAME, ("in use by " + who) if sessions else "idle"))
+        self.ui.set_tip("%s: %s" % (config.DISPLAY_NAME, ("in use by " + who) if sessions else "idle"))
         # Sessions also end by going idle, which nothing announces: look again in a minute while any is open.
         if self._recheck:
             self._recheck.cancel()
@@ -260,7 +260,7 @@ class App:
 
     def revoked(self) -> None:
         self.gate.stop("unpaired")
-        self.ui.notify(config.APP_NAME, "This computer was unpaired. Remote agents can no longer reach it.")
+        self.ui.notify(config.DISPLAY_NAME, "This computer was unpaired. Remote agents can no longer reach it.")
 
     def pair(self) -> None:
         if not self._pairing.acquire(blocking=False):
@@ -288,7 +288,7 @@ class App:
                 "page shows this same code.\n\n"
                 "Never give this code to anyone: whoever enters it can ask to control this computer."
                 % (start["user_code"], start["verification_uri"]),
-                config.APP_NAME + ": pair this computer", mb.MB_OKCANCEL | mb.MB_ICONINFORMATION)
+                config.DISPLAY_NAME + ": pair this computer", mb.MB_OKCANCEL | mb.MB_ICONINFORMATION)
             if go != mb.IDOK:
                 return
             webbrowser.open(start.get("verification_uri_complete") or start["verification_uri"])
@@ -304,7 +304,7 @@ class App:
                 "code: choose No.\n\nAgents signed in to that account will be able to ASK to control this "
                 "computer; you still approve each agent here, once. Choose No to undo the pairing."
                 % (done["account"] or "(no name given)"),
-                config.APP_NAME + ": confirm pairing", mb.MB_YESNO | mb.MB_ICONQUESTION | mb.MB_DEFBUTTON2)
+                config.DISPLAY_NAME + ": confirm pairing", mb.MB_YESNO | mb.MB_ICONQUESTION | mb.MB_DEFBUTTON2)
             if yes != mb.IDYES:
                 relay.unpair(relay_url, done["device_token"])
                 return
@@ -364,7 +364,7 @@ class App:
                 threading.Thread(target=self.finish_unpair, daemon=True).start()
             if not marked and not cleared:      # the one case where the token could still be used after a restart
                 mb.message_box(
-                    "This computer is disconnected and will not reconnect while RHOBEAR Computer stays open, but the "
+                    "This computer is disconnected and will not reconnect while DriveRho stays open, but the "
                     "pairing could not be removed from disk:\n\n    %s\n\n%s\n\n"
                     "Delete that file yourself, or it may be used again the next time the program starts."
                     % (config.path("device.json"),
@@ -375,7 +375,7 @@ class App:
             elif not told:
                 if not queued:
                     threading.Thread(target=self.finish_unpair, daemon=True).start()
-                self.ui.notify(config.APP_NAME, "Unpaired. The relay could not be reached; it will be told as soon "
+                self.ui.notify(config.DISPLAY_NAME, "Unpaired. The relay could not be reached; it will be told as soon "
                                                 "as it can be. This computer will not reconnect.")
         finally:
             self._pairing.release()
@@ -413,7 +413,7 @@ class App:
         """A menu item that widens what agents may do runs only by the owner's own hand (OwnerOnly)."""
         def refused(why: str) -> None:
             self.log.write("setting_refused", reason=why)
-            self.ui.notify(config.APP_NAME, "Settings change only by your own hand: this one was chosen while an "
+            self.ui.notify(config.DISPLAY_NAME, "Settings change only by your own hand: this one was chosen while an "
                                             "agent's input was in play. Close the menu and try again yourself.")
         return OwnerOnly(change, self.computer.owner_may_change_settings, refused)
 
@@ -425,12 +425,12 @@ class App:
                 config.start_owner_notes()
             subprocess.Popen(["notepad.exe", file])  # noqa: S603, S607
         except OSError as error:
-            self.ui.notify(config.APP_NAME, "Could not open the notes for agents (%s): %s" % (file, error))
+            self.ui.notify(config.DISPLAY_NAME, "Could not open the notes for agents (%s): %s" % (file, error))
 
     def toggle(self, key: str) -> None:
         problem = key == "start_with_system" and not self.settings[key] and alias_problem()
         if problem:
-            self.ui.notify(config.APP_NAME, problem)
+            self.ui.notify(config.DISPLAY_NAME, problem)
             return
         self.settings = config.save_setting(key, not self.settings[key])
         self.gate.settings_changed(self.settings)
@@ -440,13 +440,13 @@ class App:
 
     def show_setup(self) -> None:
         self.ui_win.message_box(setup_message(self.settings, config.path("local.token")),
-                                config.APP_NAME + " %s: connect an agent" % __version__)
+                                config.DISPLAY_NAME + " %s: connect an agent" % __version__)
 
     # ---- tray menu --------------------------------------------------------------------------------------------
     def menu(self):
         device = config.load_device()
         sessions = self.gate.active_sessions()
-        items = [("RHOBEAR Computer %s" % __version__, None, False)]
+        items = [("DriveRho %s" % __version__, None, False)]
         if self._pair_code:
             items.append(("Pairing code: %s (waiting for the browser)" % self._pair_code, None, False))
         elif device:

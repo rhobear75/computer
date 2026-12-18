@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     if command == "run":
         if sys.platform != "win32":
             _console()
-            print("RHOBEAR Computer runs on Windows today. macOS and Linux are planned: see docs/PLATFORMS.md.")
+            print("DriveRho runs on Windows today. macOS and Linux are planned: see docs/PLATFORMS.md.")
             return 2
         from . import ui_win
         if not ui_win.single_instance():
@@ -101,9 +101,9 @@ def main(argv: list[str] | None = None) -> int:
         try:
             status = server.bridge_request(settings["local_port"], config.local_token(), "/v1/status", timeout=3)
         except Exception:
-            print("RHOBEAR Computer is not running.")
+            print("DriveRho is not running.")
             return 1
-        print("RHOBEAR Computer %s is running." % status.get("version"))
+        print("DriveRho %s is running." % status.get("version"))
         print("Paired: %s" % ("yes, with %s (relay %s)" % (status.get("account") or "your account", status.get("relay"))
                               if status.get("paired") else "no"))
         print("In control now: %s" % (", ".join(status.get("sessions") or []) or "nobody"))

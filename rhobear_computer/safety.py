@@ -321,7 +321,7 @@ class Gate:
                 epoch = self._epoch
                 if self._paused:
                     raise Refused("paused", "The owner pressed Stop: agents are paused on this computer until the "
-                                            "owner resumes them from the RHOBEAR Computer tray. Do not retry.")
+                                            "owner resumes them from the DriveRho tray. Do not retry.")
                 if self._stopped_at is not None and now - self._stopped_at < STOP_COOLDOWN_S:
                     raise Refused("stopped", "The owner pressed Stop. Do not retry; wait for the owner to ask again.")
                 if now - self._denied.get(key, -1e9) < DENY_COOLDOWN_S:

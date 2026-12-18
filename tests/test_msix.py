@@ -70,7 +70,7 @@ def test_the_app_entry_is_the_windowed_exe():
     application = manifest().find("m:Applications/m:Application", NS)
     assert application.get("Executable") == "rhobear-computer.exe"
     assert application.get("EntryPoint") == "Windows.FullTrustApplication"
-    assert application.find("uap:VisualElements", NS).get("DisplayName") == "RHOBEAR Computer"
+    assert application.find("uap:VisualElements", NS).get("DisplayName") == "DriveRho"
 
 
 def test_every_logo_the_manifest_names_is_made(tmp_path):

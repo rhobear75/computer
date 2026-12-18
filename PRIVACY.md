@@ -1,9 +1,9 @@
-# RHOBEAR Computer privacy notice
+# DriveRho privacy notice
 
 Last updated December 11, 2026.
 
-RHOBEAR Computer is made by Sun Sponge, LLC ("RHOBEAR", "we"), an Arizona limited
-liability company. RHOBEAR is a brand of Sun Sponge, LLC. This notice covers the RHOBEAR Computer program you install on your computer and the relay at
+DriveRho is made by Sun Sponge, LLC ("RHOBEAR", "we"), an Arizona limited
+liability company. RHOBEAR is a brand of Sun Sponge, LLC. This notice covers the DriveRho program you install on your computer and the relay at
 computer.rhobear.ai that lets agents reach it from elsewhere. Questions and requests: support@rhobear.ai.
 
 ## In short
@@ -79,6 +79,6 @@ ordinary operating logs, without what agents did, to run and protect the service
 - Uninstall, forget agents, turn off switches, or unpair at any time, from the tray or the pairing page.
 - To see or delete your RHOBEAR account and what the relay holds about it, write to support@rhobear.ai or delete the
   account in your RHOBEAR settings.
-- RHOBEAR Computer is not meant for children under 13.
+- DriveRho is not meant for children under 13.
 
 We will update this notice when the program changes what it does, and change the date above.

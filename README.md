@@ -1,4 +1,4 @@
-# RHOBEAR Computer
+# DriveRho
 
 **Let any AI agent use your computer, with you in charge.** A small program runs on your machine and gives agents
 one tool, `computer`: look at the screen, move the mouse, type. Any agent that speaks
@@ -18,12 +18,12 @@ What it keeps and where it goes: [PRIVACY.md](PRIVACY.md). Screenshots are never
 
 Windows 10 and 11 today. macOS and Linux: see [docs/PLATFORMS.md](docs/PLATFORMS.md).
 
-## RHOBEAR Computer Pro
+## DriveRho Pro
 
 This program is free and stays free: it gives your agents the `computer` tool over MCP, and that is all it does. It
 has no chat window and no place to paste an API key.
 
-[RHOBEAR Computer Pro](https://api.rhobear.ai/buy/computer) is the paid upgrade from [RHOBEAR](https://rhobear.ai).
+[DriveRho Pro](https://api.rhobear.ai/buy/computer) is the paid upgrade from [RHOBEAR](https://rhobear.ai).
 What it adds today:
 
 - **A local agent** that looks and clicks for you, running on your own computer. It needs an NVIDIA graphics card
