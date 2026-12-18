@@ -114,13 +114,13 @@ MB_YESNO, MB_OKCANCEL, MB_OK = 0x4, 0x1, 0x0
 MB_ICONQUESTION, MB_ICONINFORMATION, MB_ICONWARNING = 0x20, 0x40, 0x30
 MB_DEFBUTTON2, MB_SYSTEMMODAL, MB_SETFOREGROUND, MB_TOPMOST = 0x100, 0x1000, 0x10000, 0x40000
 IDOK, IDYES, IDNO = 1, 6, 7
-CONSENT_TITLE = config.APP_NAME + ": allow this agent?"
+CONSENT_TITLE = config.DISPLAY_NAME + ": allow this agent?"
 GLOW_TIMER, GLOW_FRAME_MS = 1, 16
 VK_ESCAPE = 0x1B
 INDICATOR_HOLD_S = 20.0    # the frame and cursor stay up while the agent looks and thinks between actions
 
 
-def message_box(text: str, title: str = config.APP_NAME, flags: int = MB_OK | MB_ICONINFORMATION,
+def message_box(text: str, title: str = config.DISPLAY_NAME, flags: int = MB_OK | MB_ICONINFORMATION,
                 timeout_s: float = 0) -> int:
     """A system message box on top of everything. Returns the button id; 32000 means it timed out."""
     wait_ms = int(timeout_s * 1000) if timeout_s > 0 else 0xFFFFFFFF  # INFINITE
@@ -161,7 +161,7 @@ class WinUI:
         self._icons = {}
         self._ready = threading.Event()
         self._taskbar_created = 0
-        self._tip = config.APP_NAME
+        self._tip = config.DISPLAY_NAME
         self._watch = False        # an agent holds a session
         self._asking = 0           # consent questions on screen
         self._frame_gen = 0        # one number per "show the frame", so a late "hide" cannot take down a newer show

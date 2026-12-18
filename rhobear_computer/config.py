@@ -1,4 +1,4 @@
-"""Where RHOBEAR Computer keeps its files, and the settings the owner can change.
+"""Where DriveRho keeps its files, and the settings the owner can change.
 
 Everything lives in one per-user folder (override with RHOBEAR_COMPUTER_HOME):
   settings.json   the settings below
@@ -20,7 +20,8 @@ import secrets
 import sys
 import threading
 
-APP_NAME = "RHOBEAR Computer"
+APP_NAME = "RHOBEAR Computer"   # the data folder and Start with Windows value name: internal, kept so installs keep their data (rename 12-18)
+DISPLAY_NAME = "DriveRho"        # the name people read (Neo 12-17)
 DEFAULT_RELAY = "https://computer.rhobear.ai"
 DEFAULT_PORT = 47365
 

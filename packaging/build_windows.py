@@ -37,7 +37,7 @@ def bundled_licenses(app: str) -> str:
         for line in open(toc, encoding="utf-8", errors="replace"):
             if line.strip().startswith("('"):
                 present.add(line.strip()[2:].split("'")[0].split(".")[0].lower())
-    out = ["Third-party Python packages bundled in this build of RHOBEAR Computer.\n"
+    out = ["Third-party Python packages bundled in this build of DriveRho.\n"
            "The Python runtime itself is under the PSF License (https://docs.python.org/3/license.html).\n"]
     for dist in sorted(md.distributions(), key=lambda d: (d.metadata["Name"] or "").lower()):
         name = dist.metadata["Name"] or ""

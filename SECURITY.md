@@ -1,6 +1,6 @@
 # Security
 
-RHOBEAR Computer gives agents a mouse and a keyboard, so we treat reports about it as urgent.
+DriveRho gives agents a mouse and a keyboard, so we treat reports about it as urgent.
 
 **Report a vulnerability privately:** use "Report a vulnerability" on this repository's Security tab
 (GitHub private vulnerability reporting). Please do not open a public issue for

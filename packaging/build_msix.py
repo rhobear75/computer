@@ -52,7 +52,7 @@ def manifest(name: str, publisher: str, publisher_display_name: str) -> str:
          IgnorableNamespaces="uap uap5 desktop6 rescap">
   <Identity Name={name} Publisher={publisher} Version="{version}" ProcessorArchitecture="x64"/>
   <Properties>
-    <DisplayName>RHOBEAR Computer</DisplayName>
+    <DisplayName>DriveRho</DisplayName>
     <PublisherDisplayName>{publisher_display_name}</PublisherDisplayName>
     <Logo>Assets/StoreLogo.png</Logo>
     <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
@@ -66,7 +66,7 @@ def manifest(name: str, publisher: str, publisher_display_name: str) -> str:
   </Resources>
   <Applications>
     <Application Id="RHOBEARComputer" Executable="rhobear-computer.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="RHOBEAR Computer" Description="{description}" BackgroundColor="transparent"
+      <uap:VisualElements DisplayName="DriveRho" Description="{description}" BackgroundColor="transparent"
                           Square150x150Logo="Assets/Square150x150Logo.png" Square44x44Logo="Assets/Square44x44Logo.png"/>
       <Extensions>
         <uap5:Extension Category="windows.appExecutionAlias" Executable="rhobear-computer.exe"

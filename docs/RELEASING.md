@@ -14,7 +14,7 @@ git tag v0.1.0-rc.1 && git push origin v0.1.0-rc.1  # a release candidate (a dra
 ## Microsoft Store package
 
 Every build also makes `rhobear-computer-<version>-x64.msix` (`packaging/build_msix.py`, run after the folder is
-built). It is left unsigned on purpose: upload it to the RHOBEAR Computer product in Partner Center, and the Store
+built). It is left unsigned on purpose: upload it to the DriveRho product in Partner Center, and the Store
 signs what it publishes. Its identity is the one Partner Center reserved (Product identity page); the manifest's
 choices (alias, unvirtualized writes) are explained at the top of that script.
 
